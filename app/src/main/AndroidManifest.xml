@@ -12,7 +12,7 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.Calculadra">
         <activity
-            android:name=".MainActivity"
+            android:name=".CalculadoraMetodos"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity

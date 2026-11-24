@@ -9,7 +9,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 
-class MainActivity : AppCompatActivity(), View.OnClickListener {
+class CalculadoraMetodos : AppCompatActivity(), View.OnClickListener {
 
     val calc = CalculadoraKT()
     lateinit var resultado: TextView
@@ -144,10 +144,12 @@ class MainActivity : AppCompatActivity(), View.OnClickListener {
             }
         }
 
-        if (calc.num2.isEmpty()) {
-            resultado.text = "0"
-        } else {
+        if (calc.num1.isNotEmpty() && calc.operacion != 0.toChar()) {
+            resultado.text = "${calc.num1} ${calc.operacion} ${calc.num2}"
+        } else if (calc.num2.isNotEmpty()) {
             resultado.text = calc.num2
+        } else {
+            resultado.text = "0"
         }
     }
 }

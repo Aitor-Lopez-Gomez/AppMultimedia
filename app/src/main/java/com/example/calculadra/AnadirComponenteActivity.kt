@@ -17,6 +17,8 @@ import androidx.activity.result.contract.ActivityResultContracts
 import com.example.calculadra.modelo.Componente
 import com.example.calculadra.datos.RepositorioSingleton
 import android.content.Intent
+import android.widget.TextView
+import org.w3c.dom.Text
 
 class AnadirComponenteActivity : AppCompatActivity() {
     private var imagenSeleccionadaUri: Uri? = null
@@ -44,6 +46,9 @@ class AnadirComponenteActivity : AppCompatActivity() {
             insets
         }
         val edtNombre = findViewById<EditText>(R.id.edtNombre)
+        val nombreTexto = findViewById<TextView>(R.id.txtNuevoComponente)
+        val nombreSubtitulo = findViewById<TextView>(R.id.txtSubtituloAnadir)
+        val cabeceraAnadir = findViewById<TextView>(R.id.txtCabeceraAnadir)
         val edtMarca = findViewById<EditText>(R.id.edtMarca)
         val edtPrecio = findViewById<EditText>(R.id.edtPrecio)
         val edtDescripcion = findViewById<EditText>(R.id.edtDescripcion)
@@ -54,6 +59,19 @@ class AnadirComponenteActivity : AppCompatActivity() {
         val posicion = intent.getIntExtra("posicion", -1)
         var imagenRecurso = R.drawable.ic_procesador
         val modoEdicion = posicion != -1
+        if (modoEdicion) {
+            cabeceraAnadir.text = "Editar componente"
+            btnGuardar.text = "Guardar cambios"
+            nombreTexto.text = "Modificación del componente"
+            nombreSubtitulo.text = "Introduce los cambios del producto"
+
+        } else {
+            cabeceraAnadir.text = "Añadir componente"
+            btnGuardar.text = "Añadir componente"
+            nombreTexto.text = "Nuevo componente"
+            nombreSubtitulo.text = "Introduce los datos del producto"
+        }
+
         if (modoEdicion) {
             val componente = RepositorioSingleton.instance.listaComponentes.buscar(posicion)
             imagenRecurso = componente.imagen

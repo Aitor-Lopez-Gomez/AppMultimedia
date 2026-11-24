@@ -24,7 +24,7 @@ class MenuActivity : AppCompatActivity() {
         val btnJuego = findViewById<Button>(R.id.btnJuego)
         val btnLista = findViewById<Button>(R.id.btnLista)
         btnCalculadora.setOnClickListener {
-            val intent = Intent(this, MainActivity::class.java)
+            val intent = Intent(this, CalculadoraMetodos::class.java)
             startActivity(intent)
         }
         btnConvensor.setOnClickListener {

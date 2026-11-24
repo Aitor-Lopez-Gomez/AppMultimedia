@@ -51,7 +51,7 @@
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/panelComponente"
         android:layout_width="0dp"
-        android:layout_height="160dp"
+        android:layout_height="200dp"
         android:layout_marginStart="16dp"
         android:layout_marginTop="20dp"
         android:layout_marginEnd="16dp"
@@ -63,8 +63,8 @@
 
         <ImageView
             android:id="@+id/imgDetalleComponente"
-            android:layout_width="110dp"
-            android:layout_height="110dp"
+            android:layout_width="140dp"
+            android:layout_height="140dp"
             android:layout_marginStart="12dp"
             android:scaleType="fitCenter"
             app:layout_constraintBottom_toBottomOf="parent"
@@ -77,7 +77,7 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="12dp"
-            android:layout_marginTop="34dp"
+            android:layout_marginTop="60dp"
             android:layout_marginEnd="12dp"
             android:text="GeForce RTX 5070"
             android:textColor="#493563"
@@ -305,60 +305,5 @@
         app:layout_constraintEnd_toEndOf="@+id/panelInformacion"
         app:layout_constraintStart_toStartOf="@+id/panelInformacion"
         app:layout_constraintTop_toBottomOf="@+id/txtTituloDescripcion" />
-
-    <Button
-        android:id="@+id/btnEditarComponente"
-        android:layout_width="0dp"
-        android:layout_height="56dp"
-        android:layout_marginEnd="6dp"
-        android:layout_marginBottom="24dp"
-        android:backgroundTint="#E6DDF2"
-        android:text="Editar"
-        android:textAllCaps="false"
-        android:textColor="#493563"
-        android:textSize="16sp"
-        android:textStyle="bold"
-        app:cornerRadius="14dp"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toStartOf="@+id/btnEliminarComponente"
-        app:layout_constraintStart_toStartOf="@+id/panelInformacion" />
-
-    <Button
-        android:id="@+id/btnEliminarComponente"
-        android:layout_width="0dp"
-        android:layout_height="56dp"
-        android:layout_marginStart="6dp"
-        android:layout_marginBottom="24dp"
-        android:backgroundTint="#FADDE2"
-        android:text="Eliminar"
-        android:textAllCaps="false"
-        android:textColor="#B32635"
-        android:textSize="16sp"
-        android:textStyle="bold"
-        app:cornerRadius="14dp"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="@+id/panelInformacion"
-        app:layout_constraintStart_toEndOf="@+id/btnEditarComponente" />
-
-    <ImageView
-        android:id="@+id/imgEditar"
-        android:layout_width="20dp"
-        android:layout_height="20dp"
-        android:layout_marginStart="24dp"
-        app:layout_constraintBottom_toBottomOf="@+id/btnEditarComponente"
-        app:layout_constraintStart_toStartOf="@+id/btnEditarComponente"
-        app:layout_constraintTop_toTopOf="@+id/btnEditarComponente"
-        app:srcCompat="@drawable/ic_editar" />
-
-    <ImageView
-        android:id="@+id/imgEliminar"
-        android:layout_width="20dp"
-        android:layout_height="20dp"
-        android:layout_marginStart="24dp"
-        android:tint="#B32635"
-        app:layout_constraintBottom_toBottomOf="@+id/btnEliminarComponente"
-        app:layout_constraintStart_toStartOf="@+id/btnEliminarComponente"
-        app:layout_constraintTop_toTopOf="@+id/btnEliminarComponente"
-        app:srcCompat="@drawable/ic_eliminar" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

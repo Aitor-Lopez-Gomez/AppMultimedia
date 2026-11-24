@@ -2,7 +2,7 @@ package com.example.calculadra
 
 class CalculadoraKT {
 
-    var num1: String = ""
+    var num1: String =  ""
     var num2: String = ""
     var operacion: Char = 0.toChar()
 
@@ -11,6 +11,16 @@ class CalculadoraKT {
     }
 
     fun operacion(op: Char){
+        if(num2.isEmpty()){
+            if (num1.isNotEmpty()){
+                operacion = op
+            }
+            return
+        }
+
+        if(num2.isNotEmpty() && operacion != 0.toChar()){
+            igual()
+        }
         num1 = num2
         num2 = ""
         operacion = op
@@ -54,16 +64,24 @@ class CalculadoraKT {
 
 
     fun igual(){
-        val num1 = this.num1.toDouble()
-        val num2 = this.num2.toDouble()
-
-        when (operacion) {
-            '+' -> this.num2 = (num1 + num2).toString()
-            '-' -> this.num2 = (num1 - num2).toString()
-            '*' -> this.num2 = (num1 * num2).toString()
-            '/' -> this.num2 = (num1 / num2).toString()
+        val mensaje1: String = "error"
+        val primero = num1.toDoubleOrNull() ?: return
+        val segundo = num2.toDoubleOrNull() ?: return
+        val resultado = when (operacion) {
+            '+' -> primero + segundo
+            '-' -> primero - segundo
+            '*' -> primero * segundo
+            '/' -> {
+                if (segundo == 0.0) return
+                primero / segundo
+                
+            }
+            else -> return
         }
 
+        num2 = resultado.toString()
+        num1 = ""
+        operacion = 0.toChar()
     }
 
 
