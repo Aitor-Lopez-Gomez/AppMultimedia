@@ -74,7 +74,7 @@ class CalculadoraKT {
             '/' -> {
                 if (segundo == 0.0) return
                 primero / segundo
-                
+
             }
             else -> return
         }
